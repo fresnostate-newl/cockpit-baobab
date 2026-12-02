@@ -4,6 +4,7 @@
   "description": "Cockpit Disk Usage Analyzer plugin inspired by GNOME Baobab",
   "license": "LGPL-2.1-or-later",
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "NODE_ENV=production ./build.js",
     "watch": "./build.js --watch",
