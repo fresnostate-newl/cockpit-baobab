@@ -68,7 +68,7 @@ export const TreeView: React.FC<TreeViewProps> = ({
 
         function sortNodes(nodes: DiskNode[]): DiskNode[] {
             return [...nodes].sort((a, b) => {
-                let cmp = 0;
+                let cmp: number;
                 if (sortField === 'name') cmp = a.name.localeCompare(b.name);
                 else if (sortField === 'size') cmp = a.size - b.size;
                 else if (sortField === 'items') cmp = a.items - b.items;
