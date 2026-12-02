@@ -180,3 +180,20 @@ make rpm
 
 The finished `.rpm` file is left in the project folder, ready to install with
 `sudo dnf install ./cockpit-baobab-*.rpm`.
+
+### For developers: code linting
+
+If you're just installing the plugin you can ignore this section — `npm install`
+already pulls in the right tools automatically. It matters only if you plan to run
+the code linter (`npm run eslint`) while hacking on the source.
+
+This project uses **ESLint 10 or newer**. ESLint 10 introduced the "flat" config
+format, so the configuration lives in [`eslint.config.js`](eslint.config.js) rather
+than the older `.eslintrc.json`. The exact versions are pinned in
+[`package.json`](package.json), so you don't need to install ESLint yourself — just
+make sure you've run `npm install` and you're good to go:
+
+```bash
+npm run eslint        # check the code
+npm run eslint:fix    # check and auto-fix what it can
+```
