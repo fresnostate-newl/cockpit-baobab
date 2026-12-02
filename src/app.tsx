@@ -51,6 +51,7 @@ import { deletePath, formatBytes, listLocations, ScanHandle, startScan } from '.
 import { RingsChart } from './components/RingsChart';
 import { TreemapChart } from './components/TreemapChart';
 import { TreeView } from './components/TreeView';
+import { ExportMenu } from './components/ExportMenu';
 
 const _ = cockpit.gettext;
 
@@ -402,6 +403,12 @@ export const Application: React.FC = () => {
                                             onChange={() => setChartMode('treemap')}
                                         />
                                     </ToggleGroup>
+                                </ToolbarItem>
+                                <ToolbarItem>
+                                    <ExportMenu
+                                        currentRoot={currentRoot}
+                                        scanRoot={scanRoot ?? currentRoot}
+                                    />
                                 </ToolbarItem>
                                 <ToolbarItem>
                                     <Button
