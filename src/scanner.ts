@@ -1,5 +1,5 @@
 import cockpit, { SpawnProcess } from 'cockpit';
-import { DiskNode, MountLocation, ScanProgress } from './baobab';
+import { DiskNode, MountLocation, ScanProgress } from './types/baobab';
 
 const VIRTUAL_MOUNTS = new Set(['/proc', '/sys', '/dev', '/run']);
 
