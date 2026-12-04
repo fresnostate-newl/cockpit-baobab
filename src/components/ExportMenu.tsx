@@ -13,6 +13,7 @@ import cockpit from 'cockpit';
 
 import { DiskNode } from '../types/baobab';
 import { exportCsv, exportJson } from '../export';
+import { exportPdfReport } from '../report';
 
 const _ = cockpit.gettext;
 
@@ -65,6 +66,12 @@ export const ExportMenu: React.FC<ExportMenuProps> = ({ currentRoot, scanRoot })
                     >
                         {_('JSON (detailed)')}
                     </DropdownItem>
+                    <DropdownItem
+                        key="view-pdf"
+                        onClick={() => exportPdfReport(currentRoot, 'current-view')}
+                    >
+                        {_('PDF report')}
+                    </DropdownItem>
                 </DropdownGroup>
                 <Divider component="li" />
                 <DropdownGroup label={_('Full scan')}>
@@ -79,6 +86,12 @@ export const ExportMenu: React.FC<ExportMenuProps> = ({ currentRoot, scanRoot })
                         onClick={() => exportJson(scanRoot, 'full-scan')}
                     >
                         {_('JSON (detailed)')}
+                    </DropdownItem>
+                    <DropdownItem
+                        key="full-pdf"
+                        onClick={() => exportPdfReport(scanRoot, 'full-scan')}
+                    >
+                        {_('PDF report')}
                     </DropdownItem>
                 </DropdownGroup>
             </DropdownList>
