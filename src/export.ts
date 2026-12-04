@@ -7,6 +7,9 @@
 import { DiskNode } from './types/baobab';
 import { formatBytes } from './scanner';
 
+/** Which part of the scan an export covers. */
+export type ExportScope = 'current-view' | 'full-scan';
+
 /** A single scanned node flattened into a row, used by the tabular exports. */
 export interface FlatRow {
     path: string;
@@ -96,6 +99,36 @@ export function buildCsv(root: DiskNode): string {
     return lines.join('\r\n') + '\r\n';
 }
 
+/**
+ * Build a detailed JSON document: a metadata header with provenance and a
+ * root summary, followed by the complete nested scan tree. The tree is
+ * emitted as-is (including allocatedSize, inode-dedup sizes, and any read
+ * errors), making this the lossless counterpart to the flattened CSV.
+ */
+export function buildJson(root: DiskNode, scope: ExportScope): string {
+    const doc = {
+        tool: 'cockpit-baobab',
+        format: 'disk-usage-summary',
+        formatVersion: 1,
+        generatedAt: new Date().toISOString(),
+        scope,
+        root: {
+            path: root.path,
+            name: root.name,
+            sizeBytes: root.size,
+            size: formatBytes(root.size),
+            items: root.items,
+        },
+        notes:
+            'Sizes reflect the scanned tree, which may be truncated by scan ' +
+            'depth and per-directory child limits; any remaining entries are ' +
+            'aggregated into "(other)" nodes.',
+        tree: root,
+    };
+
+    return JSON.stringify(doc, null, 2) + '\n';
+}
+
 /** Zero-padded helper for the filename timestamp. */
 function pad2(n: number): string {
     return String(n).padStart(2, '0');
@@ -141,4 +174,9 @@ export function downloadText(filename: string, content: string, mimeType: string
 /** Convenience wrapper: build and download a CSV for the given tree. */
 export function exportCsv(root: DiskNode): void {
     downloadText(exportFilename(root, 'csv'), buildCsv(root), 'text/csv;charset=utf-8');
+}
+
+/** Convenience wrapper: build and download a detailed JSON for the given tree. */
+export function exportJson(root: DiskNode, scope: ExportScope): void {
+    downloadText(exportFilename(root, 'json'), buildJson(root, scope), 'application/json;charset=utf-8');
 }

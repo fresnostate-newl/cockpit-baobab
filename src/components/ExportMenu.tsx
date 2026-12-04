@@ -12,7 +12,7 @@ import { DownloadIcon } from '@patternfly/react-icons';
 import cockpit from 'cockpit';
 
 import { DiskNode } from '../types/baobab';
-import { exportCsv } from '../export';
+import { exportCsv, exportJson } from '../export';
 
 const _ = cockpit.gettext;
 
@@ -59,6 +59,12 @@ export const ExportMenu: React.FC<ExportMenuProps> = ({ currentRoot, scanRoot })
                     >
                         {_('CSV spreadsheet')}
                     </DropdownItem>
+                    <DropdownItem
+                        key="view-json"
+                        onClick={() => exportJson(currentRoot, 'current-view')}
+                    >
+                        {_('JSON (detailed)')}
+                    </DropdownItem>
                 </DropdownGroup>
                 <Divider component="li" />
                 <DropdownGroup label={_('Full scan')}>
@@ -67,6 +73,12 @@ export const ExportMenu: React.FC<ExportMenuProps> = ({ currentRoot, scanRoot })
                         onClick={() => exportCsv(scanRoot)}
                     >
                         {_('CSV spreadsheet')}
+                    </DropdownItem>
+                    <DropdownItem
+                        key="full-json"
+                        onClick={() => exportJson(scanRoot, 'full-scan')}
+                    >
+                        {_('JSON (detailed)')}
                     </DropdownItem>
                 </DropdownGroup>
             </DropdownList>
