@@ -10,6 +10,7 @@ A [Cockpit](https://cockpit-project.org/) Web GUI plugin inspired by [GNOME Baob
 - **Interactive Treemap**: Squarified treemap visualization with proportional blocks, nested folder framing, and synchronized selection with the directory tree.
 - **Expandable Directory Tree View**: Sortable, searchable tree table showing each entry's name, size (with an inline usage % bar), item count, and last-modified date.
 - **Safe Cleanup**: Delete selected files or folders with an explicit confirmation dialog showing the exact path and reclaimable size.
+- **Export & Reporting**: Export a scan summary — for either the current (zoomed) view or the full scan — as a CSV spreadsheet, a detailed JSON document (metadata header plus the complete nested tree), or a print-ready PDF report that includes the folder/file listing and the Rings map.
 
 ## Installation Guide
 
